@@ -98,6 +98,11 @@ export type WorkoutSession = Readonly<{
   personalRecordsAchieved: ReadonlyArray<PersonalRecordEvent>;
   notes?: string;
   linkedQuestId?: string | null;
+  // Stamped only when a finished session is edited after the fact (currently
+  // by the Telegram Mini App). Lets the cross-device merge prefer the edited
+  // copy over a stale one - see sync/merge-atlas-snapshot.ts. Absent on
+  // sessions that were never edited, so existing data is unaffected.
+  updatedAt?: string;
 }>;
 
 export type WorkoutRestTimer = Readonly<{
